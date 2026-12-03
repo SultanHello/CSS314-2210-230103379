@@ -162,7 +162,7 @@ def run_all():
     preflight()
     source_files = ["bench_common.py", "verify_gustafson.py", *(task[0] for task in TASKS)]
     git("add", "--", *source_files)
-    git("commit", "--only", "-m", "Initialize Gustafson scaling laboratory", "--", *source_files)
+    git("commit", "--only", "--allow-empty", "-m", "Initialize Gustafson scaling laboratory", "--", *source_files)
     for task, (file_name, modes, repeats) in enumerate(TASKS, 1):
         subprocess.run([sys.executable, str(ROOT / file_name)], cwd=ROOT, check=True)
         log_file = f"logs/task{task}.jsonl"
